@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f7">
+  <meta name="description" content="نموذج تجريبي لبوابة المدرسة المصرية اليابانية بشرم الشيخ لخدمة الطلاب وأولياء الأمور والمعلمين والإدارة.">
+  <title>بوابة المدرسة | المدرسة المصرية اليابانية بشرم الشيخ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="بوابة المدرسة المصرية اليابانية بشرم الشيخ">
+      <span class="brand-mark" aria-hidden="true">学</span>
+      <span class="brand-copy"><strong>المدرسة المصرية اليابانية</strong><small>شرم الشيخ · بوابة المجتمع المدرسي</small></span>
+    </a>
+    <div class="topbar-actions">
+      <label class="role-control" for="role-select">
+        <span>عرض تجريبي كـ</span>
+        <select id="role-select" aria-label="اختيار واجهة المستخدم">
+          <option value="student">طالب</option>
+          <option value="parent">ولي أمر</option>
+          <option value="teacher">معلم</option>
+          <option value="admin">إدارة المدرسة</option>
+        </select>
+      </label>
+      <button class="icon-button notification-button" id="notification-button" type="button" aria-label="عرض التنبيهات">
+        <span aria-hidden="true">♧</span><i aria-hidden="true"></i>
+      </button>
+      <div class="top-avatar" id="top-avatar" aria-hidden="true">م</div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="sidebar-heading">
+        <span class="sidebar-school-icon" aria-hidden="true">日</span>
+        <div><strong>مساحة المدرسة</strong><small>منصة تعليمية تجريبية</small></div>
+      </div>
+      <nav class="side-nav" id="side-nav" aria-label="أقسام البوابة">
+        <button class="nav-item active" type="button" data-view="home"><span aria-hidden="true">⌂</span>الرئيسية</button>
+        <button class="nav-item" type="button" data-view="schedule"><span aria-hidden="true">▦</span>الجدول الدراسي</button>
+        <button class="nav-item" type="button" data-view="attendance"><span aria-hidden="true">◷</span>الحضور والغياب</button>
+        <button class="nav-item" type="button" data-view="work"><span aria-hidden="true">✓</span><span class="work-label">الواجبات والمهام</span></button>
+        <button class="nav-item" type="button" data-view="news"><span aria-hidden="true">▤</span>الإعلانات</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div><strong>مجتمع يتعلم معًا</strong><small>احترام · مسؤولية · تعاون</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <div class="page-heading">
+        <div>
+          <div class="breadcrumb"><span>بوابة المدرسة</span><b aria-hidden="true">/</b><span id="current-section">الرئيسية</span></div>
+          <h1 id="page-title">الرئيسية</h1>
+        </div>
+        <span class="role-badge" id="role-badge">واجهة الطالب</span>
+      </div>
+
+      <div class="demo-notice"><span aria-hidden="true">ⓘ</span> نموذج تخرج تجريبي — البيانات المعروضة للتوضيح وليست سجلات فعلية.</div>
+
+      <section class="welcome-card" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <span class="welcome-kicker" id="welcome-kicker">المدرسة المصرية اليابانية · شرم الشيخ</span>
+          <h2 id="welcome-title">صباح الخير، مريم</h2>
+          <p id="welcome-message">يوم جديد لنتعلم ونتعاون ونكتشف شيئًا جديدًا.</p>
+          <button class="welcome-action" id="welcome-action" type="button">استكشف يومك <span aria-hidden="true">←</span></button>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="welcome-sun"></div><div class="welcome-hill hill-one"></div><div class="welcome-hill hill-two"></div>
+          <span class="welcome-symbol">学</span>
+        </div>
+      </section>
+
+      <section class="stats-grid" id="stats-grid" aria-label="ملخص سريع"></section>
+
+      <div class="dashboard-grid">
+        <section class="panel main-panel" id="main-panel" aria-live="polite"></section>
+        <section class="panel side-panel" id="side-panel" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
