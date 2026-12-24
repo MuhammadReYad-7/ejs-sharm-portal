@@ -3,29 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f6f7">
-  <meta name="description" content="نموذج تجريبي لبوابة المدرسة المصرية اليابانية بشرم الشيخ لخدمة الطلاب وأولياء الأمور والمعلمين والإدارة.">
-  <title>بوابة المدرسة | المدرسة المصرية اليابانية بشرم الشيخ</title>
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="بوابة المدرسة المصرية اليابانية بشرم الشيخ: منصة المجتمع المدرسي للتعلم والأنشطة والتواصل والخدمات." data-i18n-content="metaDescription">
+  <title data-i18n="documentTitle">بوابة المدرسة | المدرسة المصرية اليابانية بشرم الشيخ</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="بوابة المدرسة المصرية اليابانية بشرم الشيخ">
-      <span class="brand-mark" aria-hidden="true">学</span>
-      <span class="brand-copy"><strong>المدرسة المصرية اليابانية</strong><small>شرم الشيخ · بوابة المجتمع المدرسي</small></span>
+    <a class="brand" href="#home" aria-label="بوابة المدرسة المصرية اليابانية بشرم الشيخ" data-i18n-aria="brandAria">
+      <img class="brand-mark" src="assets/sharm-school.jpg" alt="" aria-hidden="true">
+      <span class="brand-copy"><strong data-i18n="schoolName">المدرسة المصرية اليابانية</strong><small data-i18n="brandSubtitle">شرم الشيخ · بوابة المجتمع المدرسي</small></span>
     </a>
     <div class="topbar-actions">
+      <form class="site-search" id="site-search" role="search">
+        <label class="sr-only" for="site-search-input" data-i18n="searchLabel">ابحث في البوابة</label>
+        <input id="site-search-input" type="search" placeholder="ابحث في البوابة..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+        <button type="submit" aria-label="بحث" data-i18n-aria="searchButton">⌕</button>
+      </form>
       <label class="role-control" for="role-select">
-        <span>عرض تجريبي كـ</span>
-        <select id="role-select" aria-label="اختيار واجهة المستخدم">
-          <option value="student">طالب</option>
-          <option value="parent">ولي أمر</option>
-          <option value="teacher">معلم</option>
-          <option value="admin">إدارة المدرسة</option>
+        <span data-i18n="demoRole">عرض تجريبي كـ</span>
+        <select id="role-select" aria-label="اختيار واجهة المستخدم" data-i18n-aria="roleSelect">
+          <option value="student" data-i18n="student">طالب</option>
+          <option value="parent" data-i18n="parent">ولي أمر</option>
+          <option value="teacher" data-i18n="teacher">معلم</option>
+          <option value="admin" data-i18n="admin">إدارة المدرسة</option>
         </select>
       </label>
-      <button class="icon-button notification-button" id="notification-button" type="button" aria-label="عرض التنبيهات">
+      <label class="language-control" for="language-select">
+        <span class="sr-only" data-i18n="languageLabel">لغة الموقع</span>
+        <select id="language-select" aria-label="لغة الموقع" data-i18n-aria="languageLabel">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+      <button class="icon-button theme-button" id="theme-button" type="button" aria-label="التبديل إلى الوضع الليلي" data-i18n-aria="themeToDark">☾</button>
+      <button class="icon-button notification-button" id="notification-button" type="button" aria-label="عرض التنبيهات" data-i18n-aria="notifications">
         <span aria-hidden="true">♧</span><i aria-hidden="true"></i>
       </button>
       <div class="top-avatar" id="top-avatar" aria-hidden="true">م</div>
@@ -33,34 +47,38 @@
   </header>
 
   <div class="app-layout">
-    <aside class="sidebar" aria-label="القائمة الرئيسية">
+    <aside class="sidebar" aria-label="القائمة الرئيسية" data-i18n-aria="mainMenu">
       <div class="sidebar-heading">
-        <span class="sidebar-school-icon" aria-hidden="true">日</span>
-        <div><strong>مساحة المدرسة</strong><small>منصة تعليمية تجريبية</small></div>
+        <img class="sidebar-school-icon" src="assets/sharm-school.jpg" alt="" aria-hidden="true">
+        <div><strong data-i18n="schoolSpace">مساحة المدرسة</strong><small data-i18n="demoPlatform">منصة تعليمية تجريبية</small></div>
       </div>
-      <nav class="side-nav" id="side-nav" aria-label="أقسام البوابة">
-        <button class="nav-item active" type="button" data-view="home"><span aria-hidden="true">⌂</span>الرئيسية</button>
-        <button class="nav-item" type="button" data-view="schedule"><span aria-hidden="true">▦</span>الجدول الدراسي</button>
-        <button class="nav-item" type="button" data-view="attendance"><span aria-hidden="true">◷</span>الحضور والغياب</button>
-        <button class="nav-item" type="button" data-view="work"><span aria-hidden="true">✓</span><span class="work-label">الواجبات والمهام</span></button>
-        <button class="nav-item" type="button" data-view="news"><span aria-hidden="true">▤</span>الإعلانات</button>
+      <nav class="side-nav" id="side-nav" aria-label="أقسام البوابة" data-i18n-aria="portalSections">
+        <button class="nav-item active" type="button" data-view="home"><span aria-hidden="true">⌂</span><span data-i18n="navHome">الرئيسية</span></button>
+        <button class="nav-item" type="button" data-view="schedule"><span aria-hidden="true">▦</span><span data-i18n="navSchedule">الجدول الدراسي</span></button>
+        <button class="nav-item" type="button" data-view="attendance"><span aria-hidden="true">◷</span><span data-i18n="navAttendance">الحضور والغياب</span></button>
+        <button class="nav-item" type="button" data-view="work"><span aria-hidden="true">✓</span><span class="work-label" data-i18n="navWork">الواجبات والمهام</span></button>
+        <button class="nav-item" type="button" data-view="news"><span aria-hidden="true">▤</span><span data-i18n="navNews">الإعلانات</span></button>
+        <button class="nav-item" type="button" data-view="activities"><span aria-hidden="true">✳</span><span data-i18n="navActivities">الأنشطة والنوادي</span></button>
+        <button class="nav-item" type="button" data-view="library"><span aria-hidden="true">▣</span><span data-i18n="navLibrary">المكتبة الرقمية</span></button>
+        <button class="nav-item" type="button" data-view="services"><span aria-hidden="true">◇</span><span data-i18n="navServices">خدمات المدرسة</span></button>
+        <button class="nav-item" type="button" data-view="calendar"><span aria-hidden="true">▦</span><span data-i18n="navCalendar">التقويم المدرسي</span></button>
       </nav>
       <div class="sidebar-bottom">
         <span class="live-dot" aria-hidden="true"></span>
-        <div><strong>مجتمع يتعلم معًا</strong><small>احترام · مسؤولية · تعاون</small></div>
+        <div><strong data-i18n="community">مجتمع يتعلم معًا</strong><small data-i18n="values">احترام · مسؤولية · تعاون</small></div>
       </div>
     </aside>
 
     <main class="main-content" id="home">
       <div class="page-heading">
         <div>
-          <div class="breadcrumb"><span>بوابة المدرسة</span><b aria-hidden="true">/</b><span id="current-section">الرئيسية</span></div>
+          <div class="breadcrumb"><span data-i18n="portal">بوابة المدرسة</span><b aria-hidden="true">/</b><span id="current-section">الرئيسية</span></div>
           <h1 id="page-title">الرئيسية</h1>
         </div>
         <span class="role-badge" id="role-badge">واجهة الطالب</span>
       </div>
 
-      <div class="demo-notice"><span aria-hidden="true">ⓘ</span> نموذج تخرج تجريبي — البيانات المعروضة للتوضيح وليست سجلات فعلية.</div>
+      <div class="demo-notice"><span aria-hidden="true">ⓘ</span><span data-i18n="demoNotice">نموذج تخرج تجريبي — البيانات المعروضة للتوضيح وليست سجلات فعلية.</span></div>
 
       <section class="welcome-card" aria-labelledby="welcome-title">
         <div class="welcome-copy">
@@ -69,18 +87,46 @@
           <p id="welcome-message">يوم جديد لنتعلم ونتعاون ونكتشف شيئًا جديدًا.</p>
           <button class="welcome-action" id="welcome-action" type="button">استكشف يومك <span aria-hidden="true">←</span></button>
         </div>
-        <div class="welcome-art" aria-hidden="true">
-          <div class="welcome-sun"></div><div class="welcome-hill hill-one"></div><div class="welcome-hill hill-two"></div>
-          <span class="welcome-symbol">学</span>
-        </div>
+        <img class="welcome-art" src="assets/sharm-school.jpg" alt="" aria-hidden="true">
       </section>
 
-      <section class="stats-grid" id="stats-grid" aria-label="ملخص سريع"></section>
+      <section class="stats-grid" id="stats-grid" aria-label="ملخص سريع" data-i18n-aria="statsSummary"></section>
 
       <div class="dashboard-grid">
         <section class="panel main-panel" id="main-panel" aria-live="polite"></section>
         <section class="panel side-panel" id="side-panel" aria-live="polite"></section>
       </div>
+
+      <section class="tool-hub" id="tool-hub" aria-labelledby="tool-hub-title">
+        <div class="section-heading">
+          <div><span class="section-kicker" data-i18n="toolKicker">كل ما تحتاجه في مكان واحد</span><h2 id="tool-hub-title" data-i18n="schoolSpace">مساحات المدرسة</h2></div>
+          <span class="section-note" data-i18n="toolNote">تعلّم · شارك · اكتشف</span>
+        </div>
+        <div class="tool-grid">
+          <button class="tool-card tool-activities" type="button" data-view="activities">
+            <span class="tool-icon" aria-hidden="true">✳</span><span class="tool-copy"><strong data-i18n="navActivities">الأنشطة والنوادي</strong><small data-i18n="toolActivities">اكتشف الفعاليات ومواهبك</small></span><span class="tool-arrow" aria-hidden="true">←</span>
+          </button>
+          <button class="tool-card tool-library" type="button" data-view="library">
+            <span class="tool-icon" aria-hidden="true">▣</span><span class="tool-copy"><strong data-i18n="navLibrary">المكتبة الرقمية</strong><small data-i18n="toolLibrary">قصص وموارد للتعلّم</small></span><span class="tool-arrow" aria-hidden="true">←</span>
+          </button>
+          <button class="tool-card tool-services" type="button" data-view="services">
+            <span class="tool-icon" aria-hidden="true">◇</span><span class="tool-copy"><strong data-i18n="navServices">خدمات المدرسة</strong><small data-i18n="toolServices">دليل الخدمات والتواصل</small></span><span class="tool-arrow" aria-hidden="true">←</span>
+          </button>
+          <button class="tool-card tool-calendar" type="button" data-view="calendar">
+            <span class="tool-icon" aria-hidden="true">▦</span><span class="tool-copy"><strong data-i18n="navCalendar">التقويم المدرسي</strong><small data-i18n="toolCalendar">المواعيد والفعاليات القادمة</small></span><span class="tool-arrow" aria-hidden="true">←</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <img class="footer-mark" src="assets/sharm-school.jpg" alt="" aria-hidden="true">
+        <span><strong data-i18n="footerTitle">مجتمع المدرسة المصرية اليابانية · شرم الشيخ</strong><small data-i18n="footerSubtitle">نتعلم معًا، وننمو معًا</small></span>
+        <div class="operator-brand">
+          <span data-i18n="operatorLabel">تحت إدارة مجموعة المدارس</span>
+          <img src="assets/ejs-group-logo.jpg" alt="شعار الشركة المشغلة للمدارس المصرية اليابانية" data-i18n-alt="operatorLogoAlt">
+        </div>
+        <span class="footer-location"><span data-i18n="location">جنوب سيناء، مصر</span> <b aria-hidden="true">✦</b></span>
+      </footer>
     </main>
   </div>
 
